@@ -1,0 +1,64 @@
+{
+  "dataset": "data-silence/rus_news_classifier (11 Russian news classes)",
+  "backbone": "cointegrated/rubert-tiny2",
+  "max_len": 192,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "splits": {
+    "train": 51777,
+    "val": 5753,
+    "test": 14383
+  },
+  "models": {
+    "tfidf_logreg": {
+      "macro_f1": 0.8629,
+      "accuracy": 0.8601,
+      "train_sec": 84.5
+    },
+    "rubert_lora": {
+      "macro_f1": 0.8804,
+      "accuracy": 0.8833,
+      "trainable_pct": 0.75,
+      "best_val_macro_f1": 0.8866
+    },
+    "rubert_full_ft": {
+      "macro_f1": 0.8755,
+      "accuracy": 0.8771,
+      "trainable_pct": 100.0,
+      "best_val_macro_f1": 0.8815
+    }
+  },
+  "improvements": {
+    "best_model": "rubert_lora_merged",
+    "best_macro_f1_gain_vs_tfidf_pp": 1.75,
+    "lora_vs_full_ft_macro_f1_pp": 0.49,
+    "int8_f1_delta_vs_fp32_pp": -0.02
+  },
+  "onnx_benchmark": {
+    "exported_variant": "rubert_lora_merged",
+    "pytorch_fp32_cpu": {
+      "p50_ms": 14.15,
+      "p95_ms": 15.56,
+      "qps": 71.1,
+      "size_mb": 111.4
+    },
+    "onnx_fp32_cpu": {
+      "macro_f1": 0.8804,
+      "accuracy": 0.8833,
+      "p50_ms": 8.35,
+      "p95_ms": 8.76,
+      "qps": 123.9,
+      "size_mb": 111.5
+    },
+    "onnx_int8_cpu": {
+      "macro_f1": 0.8802,
+      "accuracy": 0.8829,
+      "p50_ms": 6.01,
+      "p95_ms": 6.39,
+      "qps": 169.3,
+      "size_mb": 28.0
+    },
+    "speedup_fp32_vs_pytorch": 1.69,
+    "speedup_int8_vs_pytorch": 2.35,
+    "size_reduction_pct": 74.9
+  }
+}
